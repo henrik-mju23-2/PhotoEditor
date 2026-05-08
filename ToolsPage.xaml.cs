@@ -33,5 +33,50 @@ namespace PhotoEditor
         {
             Frame.Navigate(typeof(StartPage));
         }
+
+        private void RotateButton_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(RotatePage));
+        }
+
+        private void MirrorHButton_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(MirrorHPage));
+        }
+
+        private void MirrorVButton_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(MirrorVPage));
+        }
+
+        private void CropButton_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(CropImagePage));
+        }
+
+        private void BrightnessButton_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(AdjustBrightnessPage));
+        }
+
+        private void ContrastButton_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(AdjustContrastPage));
+        }
+
+        private void TintButton_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(AdjustTintPage));
+        }
+
+        private void TemperatureButton_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(AdjustTemperaturePage));
+        }
+
+        private void HistoryButton_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(HistoryPage));
+        }
     }
 }

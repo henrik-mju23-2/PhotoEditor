@@ -25,7 +25,7 @@
         </Button>
         <Image x:Name="Rectangle1" Source="/Assets/Rectangle 2.png" Margin="29,17,30,-44" Grid.Column="2" Grid.Row="1"/>
         <Button
-            Width="176" VerticalAlignment="Top" x:Name="RotateButton" Margin="93,123,0,0" Height="176" Grid.Column="2" Grid.Row="1">
+            Width="176" VerticalAlignment="Top" x:Name="RotateButton" Margin="93,123,0,0" Height="176" Grid.Column="2" Grid.Row="1" Click="RotateButton_Click">
             <Button.Background
         >
                 <ImageBrush
@@ -45,7 +45,7 @@
                 <ImageBrush ImageSource="/Assets/Redo.png"/>
             </Button.Background>
         </Button>
-        <Button x:Name="HistoryButton" Width="75" Height="75" Margin="50,425,0,0" VerticalAlignment="Top" Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="1">
+        <Button x:Name="HistoryButton" Width="75" Height="75" Margin="50,425,0,0" VerticalAlignment="Top" Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="1" Click="HistoryButton_Click">
             <Button.Background>
                 <ImageBrush ImageSource="/Assets/HistorySmall.png"/>
             </Button.Background>
@@ -67,7 +67,7 @@
         </Button>
         <Image x:Name="Crop" Grid.Column="2" Margin="333,306,546,301" Source="/Assets/Crop.png" Grid.Row="1"/>
         <Button
-            Width="176" VerticalAlignment="Top" x:Name="CropButton" Margin="306,123,0,0" Height="176" Grid.Column="2" Grid.Row="1">
+            Width="176" VerticalAlignment="Top" x:Name="CropButton" Margin="306,123,0,0" Height="176" Grid.Column="2" Grid.Row="1" Click="CropButton_Click">
             <Button.Background
         >
                 <ImageBrush
@@ -76,7 +76,7 @@
         </Button>
         <Image x:Name="MirrorH" Grid.Column="2" Margin="535,292,298,297" Source="/Assets/Mirror H.png" Grid.Row="1"/>
         <Button
-            Width="176" VerticalAlignment="Top" x:Name="MirrorHButton" Margin="527,123,0,0" Height="176" Grid.Column="2" Grid.Row="1">
+            Width="176" VerticalAlignment="Top" x:Name="MirrorHButton" Margin="527,123,0,0" Height="176" Grid.Column="2" Grid.Row="1" Click="MirrorHButton_Click">
             <Button.Background
         >
                 <ImageBrush
@@ -85,7 +85,7 @@
         </Button>
         <Image x:Name="MirrorV" Grid.Column="2" Margin="749,291,75,292" Source="/Assets/Mirror V.png" Grid.Row="1"/>
         <Button
-            Width="176" VerticalAlignment="Top" x:Name="MirrorVButton" Margin="742,123,0,0" Height="176" Grid.Column="2" Grid.Row="1">
+            Width="176" VerticalAlignment="Top" x:Name="MirrorVButton" Margin="742,123,0,0" Height="176" Grid.Column="2" Grid.Row="1" Click="MirrorVButton_Click">
             <Button.Background
         >
                 <ImageBrush
@@ -94,7 +94,7 @@
         </Button>
         <Image x:Name="Brightness" Grid.Column="2" Margin="88,538,720,38" Source="/Assets/Brightness.png" Grid.Row="1"/>
         <Button
-            Width="176" VerticalAlignment="Top" x:Name="BrightnessButton" Margin="93,376,0,0" Height="176" Grid.Column="2" Grid.Row="1">
+            Width="176" VerticalAlignment="Top" x:Name="BrightnessButton" Margin="93,376,0,0" Height="176" Grid.Column="2" Grid.Row="1" Click="BrightnessButton_Click">
             <Button.Background
         >
                 <ImageBrush
@@ -103,7 +103,7 @@
         </Button>
         <Image x:Name="Contrast" Grid.Column="2" Margin="317,543,512,42" Source="/Assets/Contrast.png" Grid.Row="1"/>
         <Button
-            Width="176" VerticalAlignment="Top" x:Name="ContrastButton" Margin="306,376,0,0" Height="176" Grid.Column="2" Grid.Row="1">
+            Width="176" VerticalAlignment="Top" x:Name="ContrastButton" Margin="306,376,0,0" Height="176" Grid.Column="2" Grid.Row="1" Click="ContrastButton_Click">
             <Button.Background
         >
                 <ImageBrush
@@ -112,7 +112,7 @@
         </Button>
         <Image x:Name="Tint" Grid.Column="2" Margin="568,564,346,57" Source="/Assets/Tint.png" Grid.Row="1"/>
         <Button
-            Width="176" VerticalAlignment="Top" x:Name="TintButton" Margin="527,376,0,0" Height="176" Grid.Column="2" Grid.Row="1">
+            Width="176" VerticalAlignment="Top" x:Name="TintButton" Margin="527,376,0,0" Height="176" Grid.Column="2" Grid.Row="1" Click="TintButton_Click">
             <Button.Background>
                 <ImageBrush ImageSource="/Assets/Tint Button.png"/>
             </Button.Background>
@@ -124,7 +124,7 @@
             </Button.Background>
         </Button>
         <Button
-            Width="176" VerticalAlignment="Top" x:Name="TemperatureButton" Margin="742,376,0,0" Height="176" Grid.Column="2" Grid.Row="1">
+            Width="176" VerticalAlignment="Top" x:Name="TemperatureButton" Margin="742,376,0,0" Height="176" Grid.Column="2" Grid.Row="1" Click="TemperatureButton_Click">
             <Button.Background
         >
                 <ImageBrush

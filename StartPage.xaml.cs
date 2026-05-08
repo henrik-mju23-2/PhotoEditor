@@ -47,7 +47,7 @@ namespace PhotoEditor
 
         private void HistoryButton_Click(object sender, RoutedEventArgs e)
         {
-            Frame.Navigate(typeof(HistoryPage));
+            Frame.Navigate(typeof(RotatePage));
         }
 
         private void ToolsButton_Click(object sender, RoutedEventArgs e)

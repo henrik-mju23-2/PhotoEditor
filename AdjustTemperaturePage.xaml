@@ -1,0 +1,64 @@
+﻿<Page
+    x:Class="PhotoEditor.AdjustTemperaturePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:PhotoEditor"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid Height="720" Width="1280" Background="#FF808080">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="61*"/>
+            <RowDefinition Height="83*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="0*"/>
+            <ColumnDefinition Width="0*"/>
+        </Grid.ColumnDefinitions>
+        <Slider x:Name="AdjustTemperatureSlider" Width="125" Height="400" Margin="1044,49,110,271" Grid.RowSpan="2" Background="#66FF0000" Maximum="255" RenderTransformOrigin="0.5,0.5" UseLayoutRounding="False" d:LayoutRounding="Auto" Orientation="Vertical" Value="127" ValueChanged="AdjustTemperatureSlider_ValueChanged" IsDirectionReversed="True">
+            <Slider.RenderTransform>
+                <CompositeTransform Rotation="179.848"/>
+            </Slider.RenderTransform>
+        </Slider>
+        <Image x:Name="PreviewImage" Stretch="Uniform" Margin="490,157,499,272" Grid.RowSpan="2"/>
+        <Button x:Name="BackButton" Margin="26,31,0,0" Width="50" Height="50" VerticalAlignment="Top" Click="BackButton_Click">
+            <Button.Background>
+                <ImageBrush ImageSource="/Assets/ArrowCircleLeft.png"/>
+            </Button.Background>
+        </Button>
+        <Button x:Name="UndoButton" Width="125" Height="125" Margin="164,186,0,0" Grid.Row="1" VerticalAlignment="Top" Click="UndoButton_Click">
+            <Button.Background>
+                <ImageBrush ImageSource="/Assets/Undo.png"/>
+            </Button.Background>
+        </Button>
+        <Button x:Name="RedoButton" Width="125" Height="125" Margin="340,186,0,0" Grid.Row="1" VerticalAlignment="Top" Click="RedoButton_Click">
+            <Button.Background>
+                <ImageBrush ImageSource="/Assets/Redo.png"/>
+            </Button.Background>
+        </Button>
+        <Button x:Name="HistoryButton" Width="125" Height="125" Margin="518,186,0,0" Grid.Row="1" VerticalAlignment="Top" Click="HistoryButton_Click">
+            <Button.Background>
+                <ImageBrush ImageSource="/Assets/HistorySmall.png"/>
+            </Button.Background>
+        </Button>
+        <Button x:Name="SaveFileButton" Width="125" Height="125" Margin="698,186,0,0" Grid.Row="1" VerticalAlignment="Top" Click="SaveFileButton_Click">
+            <Button.Background>
+                <ImageBrush ImageSource="/Assets/Save.png"/>
+            </Button.Background>
+        </Button>
+        <Button x:Name="UploadFileButton" Width="125" Height="125" Margin="869,186,0,0" Grid.Row="1" VerticalAlignment="Top" Click="UploadFileButton_Click">
+            <Button.Background>
+                <ImageBrush ImageSource="/Assets/UploadSmall.png"/>
+            </Button.Background>
+        </Button>
+        <Button x:Name="LinkExportButton" Width="125" Height="125" Margin="1037,186,0,0" Grid.Row="1" VerticalAlignment="Top" Click="LinkExportButton_Click">
+            <Button.Background>
+                <ImageBrush ImageSource="/Assets/LinkExport.png"/>
+            </Button.Background>
+        </Button>
+        <Image x:Name="AdjustTemperaturePageTitle" Margin="351,-10,296,137" Source="/Assets/Adjust Temperature.png"/>
+    </Grid>
+</Page>

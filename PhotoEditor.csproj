@@ -116,11 +116,35 @@
     <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="AdjustBrightnessPage.xaml.cs">
+      <DependentUpon>AdjustBrightnessPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AdjustContrastPage.xaml.cs">
+      <DependentUpon>AdjustContrastPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AdjustTemperaturePage.xaml.cs">
+      <DependentUpon>AdjustTemperaturePage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AdjustTintPage.xaml.cs">
+      <DependentUpon>AdjustTintPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="App.xaml.cs">
       <DependentUpon>App.xaml</DependentUpon>
     </Compile>
+    <Compile Include="CropImagePage.xaml.cs">
+      <DependentUpon>CropImagePage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="HistoryPage.xaml.cs">
       <DependentUpon>HistoryPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MirrorHPage.xaml.cs">
+      <DependentUpon>MirrorHPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MirrorVPage.xaml.cs">
+      <DependentUpon>MirrorVPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="RotatePage.xaml.cs">
+      <DependentUpon>RotatePage.xaml</DependentUpon>
     </Compile>
     <Compile Include="ToolsPage.xaml.cs">
       <DependentUpon>ToolsPage.xaml</DependentUpon>
@@ -136,12 +160,17 @@
     </AppxManifest>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Assets\Adjust Brightness.png" />
+    <Content Include="Assets\Adjust Contrast.png" />
+    <Content Include="Assets\Adjust Temperature.png" />
+    <Content Include="Assets\Adjust Tint.png" />
     <Content Include="Assets\ArrowCircleLeft.png" />
     <Content Include="Assets\Brightness Button.png" />
     <Content Include="Assets\Brightness.png" />
     <Content Include="Assets\Contrast Button.png" />
     <Content Include="Assets\Contrast.png" />
     <Content Include="Assets\Crop Button.png" />
+    <Content Include="Assets\Crop Image.png" />
     <Content Include="Assets\Crop.png" />
     <Content Include="Assets\Current Image.png" />
     <Content Include="Assets\ExitButton.png" />
@@ -155,6 +184,8 @@
     <Content Include="Assets\LinkExport.png" />
     <Content Include="Assets\Mirror H Button.png" />
     <Content Include="Assets\Mirror H.png" />
+    <Content Include="Assets\Mirror image horizontally.png" />
+    <Content Include="Assets\Mirror image vertically.png" />
     <Content Include="Assets\Mirror V Button.png" />
     <Content Include="Assets\Mirror V.png" />
     <Content Include="Assets\Photo Editor.png" />
@@ -162,6 +193,8 @@
     <Content Include="Assets\Rectangle 2.png" />
     <Content Include="Assets\Redo.png" />
     <Content Include="Assets\Rotate Button.png" />
+    <Content Include="Assets\Rotate Button2.png" />
+    <Content Include="Assets\Rotate Image.png" />
     <Content Include="Assets\Rotate.png" />
     <Content Include="Assets\Save.png" />
     <Content Include="Assets\Temperature Button.png" />
@@ -190,9 +223,41 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Page Include="AdjustBrightnessPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AdjustContrastPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AdjustTemperaturePage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AdjustTintPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CropImagePage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="HistoryPage.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="MirrorHPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MirrorVPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RotatePage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="ToolsPage.xaml">
       <SubType>Designer</SubType>
@@ -206,6 +271,9 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform">
       <Version>6.2.14</Version>
+    </PackageReference>
+    <PackageReference Include="SixLabors.ImageSharp">
+      <Version>2.1.13</Version>
     </PackageReference>
   </ItemGroup>
   <PropertyGroup Condition=" '$(VisualStudioVersion)' == '' or '$(VisualStudioVersion)' &lt; '14.0' ">
