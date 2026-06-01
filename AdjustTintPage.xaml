@@ -1,64 +1,164 @@
 ﻿<Page
-    x:Class="PhotoEditor.AdjustTintPage"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:PhotoEditor"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d"
-    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+   x:Class="PhotoEditor.AdjustTintPage"
+   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+   xmlns:local="using:PhotoEditor"
+   xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+   mc:Ignorable="d"
+   Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
 
     <Grid Height="720" Width="1280" Background="#FF808080">
         <Grid.RowDefinitions>
             <RowDefinition Height="61*"/>
             <RowDefinition Height="83*"/>
         </Grid.RowDefinitions>
+
         <Grid.ColumnDefinitions>
             <ColumnDefinition/>
             <ColumnDefinition Width="0*"/>
             <ColumnDefinition Width="0*"/>
         </Grid.ColumnDefinitions>
-        <Slider x:Name="AdjustTintSlider" Width="125" Height="400" Margin="1044,49,110,271" Grid.RowSpan="2" Background="#66FF0000" Maximum="255" RenderTransformOrigin="0.5,0.5" UseLayoutRounding="False" d:LayoutRounding="Auto" Orientation="Vertical" Value="127" ValueChanged="AdjustTintSlider_ValueChanged" IsDirectionReversed="True">
+
+        <Slider x:Name="AdjustTintSlider"
+                Width="125"
+                Height="400"
+                Margin="1044,49,110,271"
+                Grid.RowSpan="2"
+                Background="#66FF0000"
+                Maximum="255"
+                RenderTransformOrigin="0.5,0.5"
+                Orientation="Vertical"
+                Value="127"
+                ValueChanged="AdjustTintSlider_ValueChanged"
+                IsDirectionReversed="True"
+                ManipulationMode="TranslateX"
+                ManipulationCompleted="AdjustTintSlider_ManipulationCompleted">
             <Slider.RenderTransform>
                 <CompositeTransform Rotation="179.848"/>
             </Slider.RenderTransform>
         </Slider>
-        <Image x:Name="PreviewImage" Stretch="Uniform" Margin="490,157,499,272" Grid.RowSpan="2"/>
+
+        <Grid x:Name="ImageContainer"
+              Grid.RowSpan="2"
+              Width="760"
+              Height="282"
+              Margin="0,153,0,0"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Top"
+              Background="Transparent">
+
+            <Image x:Name="PreviewImage"
+                   Stretch="Uniform"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"/>
+        </Grid>
+
         <Button x:Name="BackButton" Margin="26,31,0,0" Width="50" Height="50" VerticalAlignment="Top" Click="BackButton_Click">
             <Button.Background>
                 <ImageBrush ImageSource="/Assets/ArrowCircleLeft.png"/>
             </Button.Background>
         </Button>
+
         <Button x:Name="UndoButton" Width="125" Height="125" Margin="164,186,0,0" Grid.Row="1" VerticalAlignment="Top" Click="UndoButton_Click">
             <Button.Background>
                 <ImageBrush ImageSource="/Assets/Undo.png"/>
             </Button.Background>
         </Button>
+
         <Button x:Name="RedoButton" Width="125" Height="125" Margin="340,186,0,0" Grid.Row="1" VerticalAlignment="Top" Click="RedoButton_Click">
             <Button.Background>
                 <ImageBrush ImageSource="/Assets/Redo.png"/>
             </Button.Background>
         </Button>
+
         <Button x:Name="HistoryButton" Width="125" Height="125" Margin="518,186,0,0" Grid.Row="1" VerticalAlignment="Top" Click="HistoryButton_Click">
             <Button.Background>
                 <ImageBrush ImageSource="/Assets/HistorySmall.png"/>
             </Button.Background>
         </Button>
+
         <Button x:Name="SaveFileButton" Width="125" Height="125" Margin="698,186,0,0" Grid.Row="1" VerticalAlignment="Top" Click="SaveFileButton_Click">
             <Button.Background>
                 <ImageBrush ImageSource="/Assets/Save.png"/>
             </Button.Background>
         </Button>
+
         <Button x:Name="UploadFileButton" Width="125" Height="125" Margin="869,186,0,0" Grid.Row="1" VerticalAlignment="Top" Click="UploadFileButton_Click">
             <Button.Background>
                 <ImageBrush ImageSource="/Assets/UploadSmall.png"/>
             </Button.Background>
         </Button>
+
         <Button x:Name="LinkExportButton" Width="125" Height="125" Margin="1037,186,0,0" Grid.Row="1" VerticalAlignment="Top" Click="LinkExportButton_Click">
             <Button.Background>
                 <ImageBrush ImageSource="/Assets/LinkExport.png"/>
             </Button.Background>
         </Button>
-        <Image x:Name="AdjustTintPageTitle" Margin="427,9,391,166" Source="/Assets/Adjust Tint.png"/>
+
+        <Image x:Name="AdjustTintPageTitle"
+               Margin="444,20,461,179"
+               Source="/Assets/Adjust Tint.png"/>
+
+        <Rectangle x:Name="SaveBlurRectangle" Height="720" Width="1280" Fill="Black" Opacity="0.5" Visibility="Collapsed" Grid.RowSpan="2"/>
+
+        <Popup x:Name="SavePopUp" Width="1024" Height="576" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="119,78,0,0" IsLightDismissEnabled="False" IsOpen="False" Grid.RowSpan="2">
+            <StackPanel Background="White" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Grid Width="1024" Height="576" Background="#FFA3A3A3">
+                    <TextBlock x:Name="SaveTitleText" Text="Do you want to overwrite this file?" FontSize="54" TextWrapping="Wrap" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="90,60,90,0"/>
+
+                    <Button x:Name="SaveNoButton" Content="No" Width="180" Height="80" FontSize="28" VerticalAlignment="Center" HorizontalAlignment="Left" Click="SaveNoButton_Click" Background="#FF404040" CornerRadius="15,15,15,15" Margin="150,0,0,0"/>
+                    <Button x:Name="SaveYesButton" Content="Yes" Width="180" Height="80" FontSize="28" VerticalAlignment="Center" HorizontalAlignment="Center" Click="SaveYesButton_Click" CornerRadius="15,15,15,15" Background="#FF404040"/>
+                    <Button x:Name="SaveAsCopyButton" Content="Save as copy" Width="270" Height="80" FontSize="28" VerticalAlignment="Center" HorizontalAlignment="Right" Click="SaveAsCopyButton_Click" Margin="0,0,75,0" CornerRadius="15,15,15,15" Background="#FF404040"/>
+
+                    <TextBlock x:Name="SaveStatusText" Text="" FontSize="28" Foreground="Green" TextWrapping="Wrap" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="70,0,70,70"/>
+
+                    <Button x:Name="SaveDialogBackButton" VerticalAlignment="Top" BorderThickness="1,1,1,1" CornerRadius="15,15,15,15" Height="75" Width="75" HorizontalAlignment="Right" Click="SaveDialogBackButton_Click" Margin="15,15,15,15">
+                        <Button.Background>
+                            <ImageBrush ImageSource="/Assets/XCircle.png"/>
+                        </Button.Background>
+                    </Button>
+                </Grid>
+            </StackPanel>
+        </Popup>
+
+        <Rectangle x:Name="ExportBlurRectangle" Height="720" Width="1280" Fill="Black" Opacity="0.5" Visibility="Collapsed" Grid.RowSpan="2"/>
+
+        <Popup x:Name="ExportPopUp" Width="1024" Height="576" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="119,78,0,0" IsLightDismissEnabled="False" IsOpen="False" Grid.RowSpan="2">
+            <StackPanel Background="White" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Grid Width="1024" Height="576" Background="#FFA3A3A3">
+
+                    <TextBlock x:Name="ShareTitleText" Text="Share" FontSize="65" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,35,0,0"/>
+
+                    <Button x:Name="ShareButton" Content="Share image" Width="330" Height="70" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,130,0,0" Click="ShareButton_Click" CornerRadius="15,15,15,15" Background="#FF404040"/>
+
+                    <TextBlock x:Name="ExportTitleText" Text="Export" FontSize="60" TextWrapping="Wrap" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="15,220,15,0"/>
+
+                    <TextBox x:Name="ExportFileNameTextBox" Width="260" Height="80" FontSize="28" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="110,115,0,0"/>
+
+                    <TextBlock Text="File name" FontSize="28" Foreground="Black" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="175,235,0,0"/>
+
+                    <ComboBox x:Name="ExportFormatComboBox" Width="180" Height="80" FontSize="26" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,115,0,0" SelectedIndex="0">
+                        <ComboBoxItem Content="PNG" Tag=".png"/>
+                        <ComboBoxItem Content="JPEG" Tag=".jpg"/>
+                        <ComboBoxItem Content="BMP" Tag=".bmp"/>
+                        <ComboBoxItem Content="TIFF" Tag=".tiff"/>
+                        <ComboBoxItem Content="WebP" Tag=".webp"/>
+                    </ComboBox>
+
+                    <TextBlock Text="Format" FontSize="28" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,235,0,0"/>
+
+                    <Button x:Name="ExportButton" Content="Export" Width="270" Height="80" FontSize="28" VerticalAlignment="Center" HorizontalAlignment="Right" Click="ExportButton_Click" Margin="0,115,75,0" CornerRadius="15,15,15,15" Background="#FF404040"/>
+
+                    <TextBlock x:Name="ExportStatusText" Text="" FontSize="28" Foreground="Green" TextWrapping="Wrap" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="70,0,70,45"/>
+
+                    <Button x:Name="ExportDialogBackButton" VerticalAlignment="Top" BorderThickness="1,1,1,1" CornerRadius="15,15,15,15" Height="75" Width="75" HorizontalAlignment="Right" Click="ExportDialogBackButton_Click" Margin="15,15,15,15">
+                        <Button.Background>
+                            <ImageBrush ImageSource="/Assets/XCircle.png"/>
+                        </Button.Background>
+                    </Button>
+                </Grid>
+            </StackPanel>
+        </Popup>
     </Grid>
 </Page>

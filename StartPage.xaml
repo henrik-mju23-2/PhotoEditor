@@ -13,45 +13,170 @@
             <RowDefinition Height="61*"/>
             <RowDefinition Height="83*"/>
         </Grid.RowDefinitions>
+
         <Grid.ColumnDefinitions>
             <ColumnDefinition/>
             <ColumnDefinition Width="0*"/>
             <ColumnDefinition Width="0*"/>
         </Grid.ColumnDefinitions>
-        <Button x:Name="InfoButton" Margin="250,113,0,0" VerticalAlignment="Top" Width="175" Height="175" FontSize="48" CornerRadius="15,15,15,15" BorderThickness="0,0,0,1" Click="InfoButton_Click" Style="{StaticResource AccentButtonStyle}" Grid.Row="1">
+
+        <Button x:Name="InfoButton"
+                Margin="250,113,0,0"
+                VerticalAlignment="Top"
+                Width="175"
+                Height="175"
+                FontSize="48"
+                CornerRadius="15,15,15,15"
+                BorderThickness="0,0,0,1"
+                Click="InfoButton_Click"
+                Style="{StaticResource AccentButtonStyle}"
+                Grid.Row="1">
             <Button.Background>
                 <ImageBrush ImageSource="/Assets/Info Button.png"/>
             </Button.Background>
         </Button>
-        <Button x:Name="HistoryButton" Margin="446,113,0,0" VerticalAlignment="Top" Width="175" Height="175" Click="HistoryButton_Click" Grid.Row="1">
+
+        <Button x:Name="HistoryButton"
+                Margin="446,113,0,0"
+                VerticalAlignment="Top"
+                Width="175"
+                Height="175"
+                Click="HistoryButton_Click"
+                Grid.Row="1">
             <Button.Background>
                 <ImageBrush ImageSource="/Assets/History Button.png"/>
             </Button.Background>
         </Button>
-        <Button x:Name="ToolsButton" Width="175" Height="175" Margin="649,114,0,0" VerticalAlignment="Top" Click="ToolsButton_Click" Grid.Row="1">
+
+        <Button x:Name="ToolsButton"
+                Width="175"
+                Height="175"
+                Margin="649,114,0,0"
+                VerticalAlignment="Top"
+                Click="ToolsButton_Click"
+                Grid.Row="1">
             <Button.Background>
                 <ImageBrush ImageSource="/Assets/Tools Button.png"/>
             </Button.Background>
         </Button>
-        <Button x:Name="UploadButton" Margin="854,113,0,0" Grid.Row="1" VerticalAlignment="Top" Width="175" Height="175" Click="UploadButton_Click">
+
+        <Button x:Name="UploadButton"
+                Margin="854,113,0,0"
+                Grid.Row="1"
+                VerticalAlignment="Top"
+                Width="175"
+                Height="175"
+                Click="UploadButton_Click">
             <Button.Background>
                 <ImageBrush ImageSource="/Assets/Upload Button.png"/>
             </Button.Background>
         </Button>
-        <Image x:Name="PhotoEditorTitle" Source="/Assets/Photo Editor.png" Margin="200,-184,183,7" Grid.RowSpan="2"/>
-        <Image x:Name="Info" Source="/Assets/Info.png" Margin="268,305,873,56" Grid.Row="1"/>
-        <Image x:Name="History" Width="186" Margin="446,302,0,41" HorizontalAlignment="Left" Source="/Assets/History.png" Grid.Row="1"/>
-        <Image x:Name="Tools" Margin="676,303,475,62" Source="/Assets/Tools.png" Grid.Row="1"/>
-        <Image x:Name="Upload" Margin="869,298,249,55" Source="/Assets/Upload.png" Grid.Row="1"/>
-        <Rectangle x:Name="BlurRectangle" Height="720" Stroke="Black" Width="1280" Fill="Black" HorizontalAlignment="Center" VerticalAlignment="Top" Opacity="0.5" d:IsHidden="True" Grid.RowSpan="2"/>
-        <Popup x:Name="InformationPopUp" Width="1024" Height="576" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="119,78,0,0" IsLightDismissEnabled="False" IsOpen="False" Grid.RowSpan="2">
-            <StackPanel Background="White" VerticalAlignment="Center" HorizontalAlignment="Center">
-                <Grid Width="1024" Height="576" Background="#FFA3A3A3" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <TextBlock x:Name="InformationTitleText" HorizontalAlignment="Center" Margin="0,0,0,0" TextWrapping="Wrap" Text="Information" VerticalAlignment="Top" FontSize="70"/>
-                    <ScrollViewer x:Name="InformationScrollViewer" Background="White" Width="800" Height="400" CornerRadius="15,15,15,15" BorderThickness="1,1,1,1" FontSize="24" Foreground="Black" HorizontalScrollMode="Disabled" VerticalScrollMode="Enabled" MaxZoomFactor="10">
-                        <TextBlock x:Name="InfoTextBlock" TextWrapping="Wrap" FontSize="30" Margin="15,15,15,15" Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod  tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim  veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea  commodo consequat. Duis aute irure dolor in reprehenderit in voluptate  velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint  occaecat cupidatat Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod  tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim  veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea  commodo consequat. Duis aute irure dolor in reprehenderit in voluptate  velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint  occaecat cupidatatLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod  tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim  veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea  commodo consequat. Duis aute irure dolor in reprehenderit in voluptate  velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint  occaecat cupidatat Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod  tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim  veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea  commodo consequat. Duis aute irure dolor in reprehenderit in voluptate  velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint  occaecat cupidatat"/>
+
+        <Image x:Name="PhotoEditorTitle"
+               Source="/Assets/Photo Editor.png"
+               Margin="200,-184,183,7"
+               Grid.RowSpan="2"/>
+
+        <Image x:Name="Info"
+               Source="/Assets/Info.png"
+               Margin="268,305,873,56"
+               Grid.Row="1"/>
+
+        <Image x:Name="History"
+               Width="186"
+               Margin="446,302,0,41"
+               HorizontalAlignment="Left"
+               Source="/Assets/History.png"
+               Grid.Row="1"/>
+
+        <Image x:Name="Tools"
+               Margin="676,303,475,62"
+               Source="/Assets/Tools.png"
+               Grid.Row="1"/>
+
+        <Image x:Name="Upload"
+               Margin="869,298,249,55"
+               Source="/Assets/Upload.png"
+               Grid.Row="1"/>
+
+        <Rectangle x:Name="BlurRectangle"
+                   Height="720"
+                   Stroke="Black"
+                   Width="1280"
+                   Fill="Black"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top"
+                   Opacity="0.5"
+                   Visibility="Collapsed"
+                   Grid.RowSpan="2"/>
+
+        <Popup x:Name="InformationPopUp"
+               Width="1024"
+               Height="576"
+               VerticalAlignment="Top"
+               HorizontalAlignment="Left"
+               Margin="119,78,0,0"
+               IsLightDismissEnabled="False"
+               IsOpen="False"
+               Grid.RowSpan="2">
+
+            <StackPanel Background="White"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center">
+
+                <Grid Width="1024"
+                      Height="576"
+                      Background="#FFA3A3A3"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center">
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="217*"/>
+                        <RowDefinition Height="71*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock x:Name="InformationTitleText"
+                               TextWrapping="Wrap"
+                               Text="Information"
+                               FontSize="70"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Top"
+                               Margin="15,15,15,15"
+                               Foreground="Black"
+                               FontFamily="Segoe UI"/>
+
+                    <ScrollViewer x:Name="InformationScrollViewer"
+                                  Background="White"
+                                  Width="800"
+                                  Height="400"
+                                  CornerRadius="15,15,15,15"
+                                  BorderThickness="1,1,1,1"
+                                  FontSize="24"
+                                  Foreground="Black"
+                                  HorizontalScrollMode="Disabled"
+                                  VerticalScrollMode="Enabled"
+                                  MaxZoomFactor="10"
+                                  Grid.RowSpan="2"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Bottom"
+                                  Margin="0,0,0,40">
+
+                        <TextBlock x:Name="InfoTextBlock"
+                                   TextWrapping="Wrap"
+                                   FontSize="30"
+                                   Margin="15,15,15,15" Text="Henrik Nilsson MJU23-2 examensarbete för Mölk Utbildnings Mjukvaruutvecklare-program. Det är en fotoredigerare med bland annat 8 st bildhanteringsverktyg, en historia-funktion samt delning och export-funktioner. Programmet är skrivet i C# och använder sig av UWP, samt Six Labors &quot;ImageSharp&quot; bildbehandling och grafikbibliotek för .NET (https://sixlabors.com/products/imagesharp/) och Phosphor Icons för ikoner (https://phosphoricons.com/)."/>
                     </ScrollViewer>
-                    <Button x:Name="BackButton" Margin="0,495,0,0" VerticalAlignment="Top" BorderThickness="1,1,1,1" CornerRadius="15,15,15,15" Height="75" Width="75" FontSize="48" HorizontalAlignment="Right" Click="BackButton_Click">
+
+                    <Button x:Name="BackButton"
+                            VerticalAlignment="Top"
+                            BorderThickness="1,1,1,1"
+                            CornerRadius="15,15,15,15"
+                            Height="75"
+                            Width="75"
+                            FontSize="48"
+                            HorizontalAlignment="Right"
+                            Click="BackButton_Click"
+                            Margin="15,15,15,15">
                         <Button.Background>
                             <ImageBrush ImageSource="/Assets/XCircle.png"/>
                         </Button.Background>
